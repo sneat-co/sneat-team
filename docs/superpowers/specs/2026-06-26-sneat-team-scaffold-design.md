@@ -18,7 +18,7 @@ feature) are **out of scope** — this is scaffolding only.
   `team`).
 - **Two repos, both public:**
   - `sneat-team` — implementation: `frontend/` (Nx workspace) + `backend/` (Go).
-  - `sneat-team-ext` — contract surface: `typespec/` + `backend/` (Go facade
+  - `ext-sneat-team` — contract surface: `typespec/` + `backend/` (Go facade
     defs) + `frontend/` (`@sneat/extension-team-contract`).
 - **Contract lives only in `-ext`.** Each package name maps to exactly one
   library: `@sneat/extension-team-contract` (in `-ext`),
@@ -39,7 +39,7 @@ feature) are **out of scope** — this is scaffolding only.
 
 ## Architecture
 
-- `sneat-team-ext` owns the frozen wire contract: `typespec/api4team.tsp`
+- `ext-sneat-team` owns the frozen wire contract: `typespec/api4team.tsp`
   (no emitters), Go facade DTOs/interface (`…/backend/team`), and the plain-TS
   `@sneat/extension-team-contract`. Depends only on foundational/core code
   (enforced by `scripts/check-no-extension-deps.sh`).
@@ -56,7 +56,7 @@ feature) are **out of scope** — this is scaffolding only.
   reference was too gameboard-specific for a `follow`-only skeleton.
 - **Contract consumption = package links, not tsconfig paths.** ng-packagr's
   `rootDir` rejected an out-of-tree tsconfig path (TS6059), so the frontend uses
-  a pnpm `link:../../sneat-team-ext/frontend` dependency
+  a pnpm `link:../../ext-sneat-team/frontend` dependency
   (see `frontend/docs/contract-consumption.md`). The Go backends use published
   `backend/v0.0.1` tags (no replaces) so `sneat-go` builds cleanly.
 - **Go module tags published** (`backend/v0.0.1` on both repos) so the `sneat-go`
@@ -64,7 +64,7 @@ feature) are **out of scope** — this is scaffolding only.
 
 ## Verification
 
-- `sneat-team-ext`: `go build/vet`, `tsc --noEmit`, invariant script — green.
+- `ext-sneat-team`: `go build/vet`, `tsc --noEmit`, invariant script — green.
 - `sneat-team/frontend`: `nx run-many -t lint test build` — green.
 - `sneat-team/backend`: `go build/vet/test` — green (3 handler tests).
 - `sneat-go`: `go build`, `go vet`, `go test ./pkg/modules/... ./pkg/sneatmain/...`

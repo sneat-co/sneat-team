@@ -21,7 +21,7 @@ export default [
           allow: [
             '^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$',
             // Interim: the team wire contract is consumed from the sibling
-            // sneat-team-ext repo as a linked package (resolves outside the
+            // ext-sneat-team repo as a linked package (resolves outside the
             // workspace), so it is not part of the Nx project graph.
             '@sneat/extension-team-contract',
           ],

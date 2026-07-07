@@ -2,7 +2,7 @@
 
 The team extension's wire contract — `@sneat/extension-team-contract`, exporting
 `FollowTeamRequest` and `FollowTeamResponse` — is authored in the sibling
-repository `sneat-team-ext` (`frontend/src/index.ts`) as a plain-TypeScript
+repository `ext-sneat-team` (`frontend/src/index.ts`) as a plain-TypeScript
 package (no Angular dependency) and **published to npm**.
 
 ## How it is wired
@@ -22,16 +22,16 @@ required, and this repo's CI can build standalone.
 
 ### Publishing the contract
 
-`sneat-team-ext`'s contract is not an Nx project, so it is published with the
+`ext-sneat-team`'s contract is not an Nx project, so it is published with the
 **plain (non-Nx) path** of the shared `publish-extension.yml` workflow in
 `sneat-libs` (which holds the `@sneat/*` `NPM_TOKEN`):
 
 ```bash
 gh workflow run publish-extension.yml --repo sneat-co/sneat-libs \
-  -f repository=sneat-co/sneat-team-ext -f plain=true -f package-directory=frontend -f ref=main
+  -f repository=sneat-co/ext-sneat-team -f plain=true -f package-directory=frontend -f ref=main
 ```
 
-Bump `sneat-team-ext/frontend/package.json`'s `version` before re-publishing, then
+Bump `ext-sneat-team/frontend/package.json`'s `version` before re-publishing, then
 update the `^` range here if needed.
 
 ### Why a normal npm dependency and not a tsconfig path
@@ -46,7 +46,7 @@ external import (exempt from `rootDir`), so `nx run-many -t lint test build` is
 green.
 
 > History: before the package was published, it was consumed via a pnpm
-> `link:../../sneat-team-ext/frontend` dependency. Two Nx lint allowances were
+> `link:../../ext-sneat-team/frontend` dependency. Two Nx lint allowances were
 > added for that out-of-workspace path — `@nx/enforce-module-boundaries` `allow`
 > in `frontend/eslint.config.mjs` and `@nx/dependency-checks`
 > `ignoredDependencies` in

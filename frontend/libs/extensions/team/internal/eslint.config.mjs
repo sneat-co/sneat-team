@@ -12,7 +12,7 @@ export default [
         'error',
         {
           ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs,ts,cts,mts}'],
-          // Consumed from the sibling sneat-team-ext repo as a linked package
+          // Consumed from the sibling ext-sneat-team repo as a linked package
           // (outside the Nx project graph), so dependency-checks cannot see its
           // usage. Declared in package.json as a peer dep for documentation.
           ignoredDependencies: ['@sneat/extension-team-contract'],

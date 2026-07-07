@@ -2,16 +2,16 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Stand up the `sneat.team` (ext-id `team`) extension as two public repos — `sneat-team` (frontend + backend implementation) and `sneat-team-ext` (contract surface) — wire a stub `follow` endpoint into `sneat-go`, and archive the obsolete `sneat-team-pwa`.
+**Goal:** Stand up the `sneat.team` (ext-id `team`) extension as two public repos — `sneat-team` (frontend + backend implementation) and `ext-sneat-team` (contract surface) — wire a stub `follow` endpoint into `sneat-go`, and archive the obsolete `sneat-team-pwa`.
 
-**Architecture:** `sneat-team-ext` owns the contract surface (TypeSpec wire contract + Go facade definitions + the single `@sneat/extension-team-contract` TS lib). `sneat-team` owns the implementation (Nx frontend under `frontend/` with `team-app` + `@sneat/extension-team-internal`, plus a `backend/team` Go module). `sneat-go` mounts the backend via a thin adapter under `/v0/api4team/`. This follows the user's model (ext = contract+definition, main = implementation), which is the `extension-contract-repo` convention — deliberately diverging from the template's default of scaffolding a contract lib in the main repo (tracked: sneat-libs#21, sneat-ext-template#1).
+**Architecture:** `ext-sneat-team` owns the contract surface (TypeSpec wire contract + Go facade definitions + the single `@sneat/extension-team-contract` TS lib). `sneat-team` owns the implementation (Nx frontend under `frontend/` with `team-app` + `@sneat/extension-team-internal`, plus a `backend/team` Go module). `sneat-go` mounts the backend via a thin adapter under `/v0/api4team/`. This follows the user's model (ext = contract+definition, main = implementation), which is the `extension-contract-repo` convention — deliberately diverging from the template's default of scaffolding a contract lib in the main repo (tracked: sneat-libs#21, sneat-ext-template#1).
 
 **Tech Stack:** Nx 22 · Angular 21 · Ionic 8 · pnpm · Vitest · Playwright (frontend); Go 1.22+ route patterns (backend); TypeSpec (contract).
 
 ## Global Constraints
 
 - Repo layout: `~/projects/sneat-co/<repo>` (org/repo). Never a second clone.
-- Ext-id is the single lowercase token **`team`**; repos are `sneat-team` / `sneat-team-ext` (family naming, not bare `team`).
+- Ext-id is the single lowercase token **`team`**; repos are `sneat-team` / `ext-sneat-team` (family naming, not bare `team`).
 - Package names map 1:1 to libraries: `@sneat/extension-team-contract` (only in `-ext`), `@sneat/extension-team-internal` (only in main). No `-shared`, no duplicate `-contract`.
 - Backend route prefix: `/v0/api4team/`.
 - Both repos **public**.
@@ -25,7 +25,7 @@
 ### Task 0: Confirm preconditions
 
 - [ ] **Step 1:** Verify neither repo exists.
-  Run: `gh repo view sneat-co/sneat-team --json name; gh repo view sneat-co/sneat-team-ext --json name`
+  Run: `gh repo view sneat-co/sneat-team --json name; gh repo view sneat-co/ext-sneat-team --json name`
   Expected: both error "Could not resolve to a Repository".
 - [ ] **Step 2:** Confirm `sneat-ext-template` is a GitHub template repo (determines creation method).
   Run: `gh repo view sneat-co/sneat-ext-template --json isTemplate`
@@ -39,40 +39,40 @@
 
 ---
 
-## Phase 1 — `sneat-team-ext` (contract repo) FIRST
+## Phase 1 — `ext-sneat-team` (contract repo) FIRST
 
 > Built first because the main repo's `internal` lib and app depend on `@sneat/extension-team-contract`.
 
-### Task 1: Create and clone `sneat-team-ext`
+### Task 1: Create and clone `ext-sneat-team`
 
-**Files:** new repo `sneat-co/sneat-team-ext`.
+**Files:** new repo `sneat-co/ext-sneat-team`.
 
 - [ ] **Step 1:** Create the empty public repo.
-  Run: `gh repo create sneat-co/sneat-team-ext --public --description "Public contract surface for the sneat.team (team) extension"`
+  Run: `gh repo create sneat-co/ext-sneat-team --public --description "Public contract surface for the sneat.team (team) extension"`
   Expected: prints repo URL.
 - [ ] **Step 2:** Seed it from a copy of `gameboard-ext` (working tree only, no git history).
   Run:
   ```bash
   cd ~/projects/sneat-co
-  rsync -a --exclude '.git' --exclude 'node_modules' --exclude 'dist' --exclude 'tmp' gameboard-ext/ sneat-team-ext/
-  cd sneat-team-ext && git init -b main && git remote add origin git@github.com:sneat-co/sneat-team-ext.git
+  rsync -a --exclude '.git' --exclude 'node_modules' --exclude 'dist' --exclude 'tmp' gameboard-ext/ ext-sneat-team/
+  cd ext-sneat-team && git init -b main && git remote add origin git@github.com:sneat-co/ext-sneat-team.git
   ```
-  Expected: `sneat-team-ext/` populated; git initialized.
+  Expected: `ext-sneat-team/` populated; git initialized.
 
 ### Task 2: Rename gameboard → team across `-ext`
 
-**Files:** Modify all of `sneat-team-ext/{typespec,backend,frontend,scripts,parity,.github,README.md,specscore.yaml}`.
+**Files:** Modify all of `ext-sneat-team/{typespec,backend,frontend,scripts,parity,.github,README.md,specscore.yaml}`.
 
 - [ ] **Step 1:** Targeted, case-aware rename (mirror `customize.sh` semantics: avoid corrupting unrelated words).
   Run (review with `git status` after):
   ```bash
-  cd ~/projects/sneat-co/sneat-team-ext
+  cd ~/projects/sneat-co/ext-sneat-team
   # package/module/path identifiers
   grep -rlZ --exclude-dir=.git 'gameboard' . | xargs -0 sed -i '' \
-    -e 's#github.com/sneat-co/gameboard-ext#github.com/sneat-co/sneat-team-ext#g' \
+    -e 's#github.com/sneat-co/gameboard-ext#github.com/sneat-co/ext-sneat-team#g' \
     -e 's#@sneat/extension-gameboard-contract#@sneat/extension-team-contract#g' \
     -e 's#api4gameboard#api4team#g' \
-    -e 's#gameboard-ext#sneat-team-ext#g'
+    -e 's#gameboard-ext#ext-sneat-team#g'
   # rename the .tsp file
   git -C . ls-files >/dev/null 2>&1 || true
   mv typespec/api4gameboard.tsp typespec/api4team.tsp 2>/dev/null || true
@@ -109,27 +109,27 @@
   }
   ```
 - [ ] **Step 2:** Reduce the Go facade (`backend/`) to the matching `FollowTeamRequest`/`FollowTeamResponse` DTOs and a `Follower` facade interface stub; delete gameboard-specific DTOs/interfaces.
-  Action: edit `backend/<pkg>.go` files so `go build ./...` compiles with only the follow DTOs + interface. Keep the module path `github.com/sneat-co/sneat-team-ext/backend`.
+  Action: edit `backend/<pkg>.go` files so `go build ./...` compiles with only the follow DTOs + interface. Keep the module path `github.com/sneat-co/ext-sneat-team/backend`.
   Run: `cd backend && go build ./...`
   Expected: builds clean.
 - [ ] **Step 3:** Reduce the TS contract lib (`frontend/src/`) to export the follow request/response types + any service token; delete gameboard-specific exports.
-  Run: `cd ~/projects/sneat-co/sneat-team-ext/frontend && pnpm install && pnpm build` (or the repo's documented build command from its README)
+  Run: `cd ~/projects/sneat-co/ext-sneat-team/frontend && pnpm install && pnpm build` (or the repo's documented build command from its README)
   Expected: contract lib builds; package name is `@sneat/extension-team-contract`.
 
 ### Task 4: Verify and publish/link the contract, then push `-ext`
 
 - [ ] **Step 1:** Run the repo's CI-equivalent checks locally.
-  Run: `cd ~/projects/sneat-co/sneat-team-ext && bash scripts/check-no-extension-deps.sh` (and any typespec compile step the README documents)
+  Run: `cd ~/projects/sneat-co/ext-sneat-team && bash scripts/check-no-extension-deps.sh` (and any typespec compile step the README documents)
   Expected: passes (the contract depends only on foundational/core code).
-- [ ] **Step 2:** Decide contract availability for the main repo. Default: a **local workspace link** during dev (no npm publish yet). Document the chosen mechanism in `sneat-team-ext/README.md` (e.g. pnpm `file:`/`link:` or a pending npm publish). Note explicitly if a real `npm publish` is required before the main repo can build in CI.
+- [ ] **Step 2:** Decide contract availability for the main repo. Default: a **local workspace link** during dev (no npm publish yet). Document the chosen mechanism in `ext-sneat-team/README.md` (e.g. pnpm `file:`/`link:` or a pending npm publish). Note explicitly if a real `npm publish` is required before the main repo can build in CI.
 - [ ] **Step 3:** Commit and push.
   Run:
   ```bash
-  cd ~/projects/sneat-co/sneat-team-ext
-  git add -A && git commit -m "feat: scaffold sneat-team-ext contract surface (follow stub)"
+  cd ~/projects/sneat-co/ext-sneat-team
+  git add -A && git commit -m "feat: scaffold ext-sneat-team contract surface (follow stub)"
   git push -u origin main
   ```
-  Expected: pushed; `gh repo view sneat-co/sneat-team-ext --web` shows content.
+  Expected: pushed; `gh repo view sneat-co/ext-sneat-team --web` shows content.
 
 ---
 
@@ -169,11 +169,11 @@
 - [ ] **Step 1:** Delete the two libs.
   Run: `cd ~/projects/sneat-co/sneat-team && rm -rf libs/extensions/team/shared libs/extensions/team/contract`
 - [ ] **Step 2:** Remove their path mappings from `tsconfig.base.json` (drop `@sneat/extension-team-shared` and the local `@sneat/extension-team-contract` path entry — the contract name now resolves to the external package).
-- [ ] **Step 3:** In `libs/extensions/team/internal/package.json`, remove any `@sneat/extension-team-shared` dependency; keep `@sneat/extension-team-contract` as an external dependency (sourced from `sneat-team-ext` per Task 4 Step 2).
+- [ ] **Step 3:** In `libs/extensions/team/internal/package.json`, remove any `@sneat/extension-team-shared` dependency; keep `@sneat/extension-team-contract` as an external dependency (sourced from `ext-sneat-team` per Task 4 Step 2).
 - [ ] **Step 4:** Fix imports — replace any `@sneat/extension-team-shared` imports in `team-app`/`internal` with `internal` equivalents (or inline); ensure `@sneat/extension-team-contract` imports resolve to the external package.
   Run: `grep -rn '@sneat/extension-team-shared' ~/projects/sneat-co/sneat-team`
   Expected: empty after fixes.
-- [ ] **Step 5:** Wire the external contract for local builds per the mechanism chosen in Task 4 Step 2 (e.g. add `@sneat/extension-team-contract` via pnpm to point at `../sneat-team-ext/frontend` or its published version).
+- [ ] **Step 5:** Wire the external contract for local builds per the mechanism chosen in Task 4 Step 2 (e.g. add `@sneat/extension-team-contract` via pnpm to point at `../ext-sneat-team/frontend` or its published version).
 
 ### Task 8: Relocate the Nx workspace into `frontend/`
 
