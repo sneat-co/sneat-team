@@ -30,7 +30,7 @@ import { filter, map } from 'rxjs';
           <ion-header>
             <ion-toolbar color="light">
               <ion-title [routerLink]="'/'" tappable (click)="menu.close()">
-                Team.app
+                Sneat.team
               </ion-title>
             </ion-toolbar>
           </ion-header>

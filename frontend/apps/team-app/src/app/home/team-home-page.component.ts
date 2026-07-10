@@ -35,7 +35,7 @@ import { SpaceService } from '@sneat/space-services';
         <ion-buttons slot="start">
           <ion-menu-button />
         </ion-buttons>
-        <ion-title>Team.app</ion-title>
+        <ion-title>Sneat.team</ion-title>
       </ion-toolbar>
     </ion-header>
     <ion-content class="ion-padding">
