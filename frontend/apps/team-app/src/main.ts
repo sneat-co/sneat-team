@@ -1,12 +1,21 @@
-// Main entry point for template.app
+// Main entry point for the Sneat.team app — the marketed home of the
+// team-rituals suite (Sprints & Retros / ScrumSpace). Composition root: the
+// same platform wiring as the requoter/schoolus per-product apps, but branded
+// as Sneat.team and defaulting to work-team spaces (requiredSpaceType: 'team').
+// The retrospectus (Sprints & Retros) routes are mounted via the space shell
+// (see team-space.routes) from the published @sneat/ext-scrumspace-*
+// packages, gated to team/company space types by canActivateRetrospectus.
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import {
+  provideRouter,
+  withComponentInputBinding,
+  withRouterConfig,
+} from '@angular/router';
 import {
   getStandardSneatProviders,
   provideAppInfo,
   provideRolesByType,
 } from '@sneat/app';
-import type { SneatApp } from '@sneat/core';
 import { authRoutes } from '@sneat/auth-ui';
 import { provideTeamInternal } from '@sneat/extension-team-internal';
 import { App } from './app/app';
@@ -17,14 +26,25 @@ import { registerIonicons } from './register-ionicons';
 bootstrapApplication(App, {
   providers: [
     ...getStandardSneatProviders(teamAppEnvironmentConfig),
-    // Bind the template contract token (TEAM_SERVICE) to its concrete
-    // implementation. The app is the composition root and may wire -internal.
+    // Bind the team contract token (TEAM_SERVICE) to its concrete
+    // implementation. The app is the composition root and wires -internal.
     ...provideTeamInternal(),
-    // `as SneatApp`: the template's placeholder appId isn't in @sneat/core's
-    // SneatApp union yet. Remove the cast once @sneat/core allows any string
-    // (or once the renamed app's id is registered).
-    provideAppInfo({ appId: 'team' as SneatApp, appTitle: 'Team.app' }),
-    provideRouter([...appRoutes, ...authRoutes]),
+    // appId 'team' + requiredSpaceType 'team': Sneat.team defaults new spaces to
+    // the work-team type, which is also what unlocks the retrospectus routes.
+    provideAppInfo({
+      appId: 'team',
+      appTitle: 'Sneat.team',
+      requiredSpaceType: 'team',
+    }),
+    // withComponentInputBinding: routed pages receive route params as inputs.
+    // paramsInheritanceStrategy 'always': child routes (e.g. the retros pages
+    // under space/:spaceType/:spaceID) inherit the parent space route's
+    // :spaceType/:spaceID params — the retrospectus guard relies on this.
+    provideRouter(
+      [...appRoutes, ...authRoutes],
+      withComponentInputBinding(),
+      withRouterConfig({ paramsInheritanceStrategy: 'always' }),
+    ),
     provideRolesByType(undefined),
   ],
 }).catch((err) => console.error(err));

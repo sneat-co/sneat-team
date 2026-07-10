@@ -1,14 +1,16 @@
 import { appEnvironmentConfig } from '@sneat/app';
 import { IEnvironmentConfig } from '@sneat/core';
 
-// Single environment for template — fail-safe by construction. appEnvironmentConfig
-// returns this production config on every deployed domain and the Firebase
-// emulator config only on localhost (decided at runtime from the hostname). No
-// environment.prod.ts / fileReplacements: a mis-built or mis-deployed bundle can
-// never point real users at the emulator.
+// Single environment for the Sneat.team app — fail-safe by construction.
+// appEnvironmentConfig returns this production config on every deployed domain
+// and the Firebase emulator config only on localhost (decided at runtime from
+// the hostname). No environment.prod.ts / fileReplacements: a mis-built or
+// mis-deployed bundle can never point real users at the emulator.
 //
-// Reuses the shared sneat production Firebase project (sneat-eur3-1) — template
-// shares auth, spaces and Firestore with the rest of the sneat ecosystem.
+// Reuses the shared sneat production Firebase project (sneat-eur3-1) — sneat.team
+// shares auth, spaces and Firestore with the rest of the sneat ecosystem (same
+// Firebase project serves sneat.app and sneat.team). Firebase config copied from
+// the sneat-apps team-app, which was built for exactly this.
 export const teamAppEnvironmentConfig: IEnvironmentConfig =
   appEnvironmentConfig({
     production: true,
@@ -19,11 +21,21 @@ export const teamAppEnvironmentConfig: IEnvironmentConfig =
       apiKey: 'AIzaSyCeQu1WC182yD0VHrRm4nHUxVf27fY-MLQ',
       // authDomain intentionally omitted: appEnvironmentConfig defaults it to the
       // current origin, so sign-in stays same-origin whether the app is served at
-      // template.app, team-app.web.app, or a preview channel. (template.app is a
-      // Firebase Auth authorized domain serving /__/auth/handler.)
+      // sneat.team, team-app.web.app, or a preview channel.
       messagingSenderId: '588648831063',
+      // Firebase's own measurementId (part of the shared sneat-eur3-1 web app
+      // registration). This is NOT the standalone Google Analytics 4 property —
+      // see the disabled googleAnalytics placeholder below.
       measurementId: 'G-TYBDTV738R',
     },
+    // DISABLED — no Google Analytics 4 property for sneat.team yet. The founder
+    // has not provided a GA4 measurement id, so the standalone GA fan-out
+    // (provideSneatAnalytics) stays off. Wire it once a sneat.team property
+    // exists in sneat-ops/data/ga-properties.json:
+    //   googleAnalytics: { measurementId: 'G-XXXXXXXXXX' },
+    // Left as a clearly-marked placeholder rather than pointing at another
+    // product's property.
+
     // Full-page redirect sign-in is the robust default for a freshly-deployed
     // domain. BaseAppComponent completes it via getRedirectResult().
     signInMethod: 'redirect',

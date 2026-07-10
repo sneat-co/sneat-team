@@ -17,6 +17,9 @@
     "paths": {
       "@sneat/extension-team-internal": [
         "./libs/extensions/team/internal/src/index.ts"
+      ],
+      "@sneat/ext-scrumspace-retrospectives/space-types": [
+        "./node_modules/@sneat/ext-scrumspace-retrospectives/src/lib/retrospectus-space-types.ts"
       ]
     }
   },
