@@ -30,20 +30,21 @@ Deploy the contents of `dist/apps/team-app/browser` as the site root
 
 ## Gates (all green as of assembly)
 
-| gate  | command                                                  | result |
-|-------|----------------------------------------------------------|--------|
-| install | `pnpm install`                                         | clean  |
-| build | `pnpm nx build team-app --configuration=production`      | pass   |
-| lint  | `pnpm nx lint team-app`                                   | pass   |
-| test  | `pnpm nx test team-app`                                   | pass (6/6) |
+| gate    | command                                             | result     |
+| ------- | --------------------------------------------------- | ---------- |
+| install | `pnpm install`                                      | clean      |
+| build   | `pnpm nx build team-app --configuration=production` | pass       |
+| lint    | `pnpm nx lint team-app`                             | pass       |
+| test    | `pnpm nx test team-app`                             | pass (6/6) |
 
-## Known upstream gap (retros pages)
+## Retros wiring (resolved)
 
-`@sneat/ext-scrumspace-retrospectives@0.1.0` is published as raw TypeScript
-source whose page/service files import three sneat libs that were NOT published
-to npm (`@sneat/ext-meeting`, `@sneat/datetime`, `@sneat/timer`) and contain a
-latent bug (`RetrospectiveService.sneatApiService`). The retro ROUTE structure +
-space-type gating (team/company only) are live via a local placeholder page
-(`app/space/retros/team-retros-placeholder.page.ts`). Once those deps are
-published and the bug fixed, swap the placeholder for `...retrospectusRoutes`
-from the package in `app/space/team-space.routes.ts`.
+The Sprints & Retros pages are mounted from the published, COMPILED
+`@sneat/ext-scrumspace-retrospectives@0.1.1` (partial-Ivy ng-packagr output)
+via `...retrospectusRoutes` in `app/space/team-space.routes.ts`. Its
+`canActivateRetrospectus` guard gates the pages to work-team space types
+(team/company). The package's real peers are installed by the app per
+convention: `@sneat/ext-meeting@0.1.0`, `@sneat/datetime@0.1.0`,
+`@sneat/timer@0.1.0`, `@sneat/ext-scrumspace-scrummodels@0.1.1`.
+(The 0.1.0 source-only publish that blocked this — unpublished deps + a
+`RetrospectiveService` class-fields bug — was fixed upstream in 0.1.1.)
