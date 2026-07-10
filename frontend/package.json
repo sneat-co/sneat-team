@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "build:app": "nx build team-app --configuration=production"
+    "build:app": "nx build team-app --configuration=production",
+    "vendor:app-dist": "node scripts/vendor-app-dist.mjs"
   },
   "private": true,
   "dependencies": {
