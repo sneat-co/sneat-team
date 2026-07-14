@@ -1,21 +1,12 @@
 {
-  "name": "ext-team-internal",
+  "name": "ext-team-runtime",
   "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/extensions/team/internal/src",
+  "sourceRoot": "libs/extensions/team/runtime/src",
   "prefix": "lib",
   "projectType": "library",
-  "release": {
-    "version": {
-      "manifestRootsToUpdate": [
-        "dist/{projectRoot}"
-      ],
-      "currentVersionResolver": "git-tag",
-      "fallbackCurrentVersionResolver": "disk"
-    }
-  },
   "tags": [
-    "type:internal",
-    "scope:team"
+    "layer:runtime",
+    "domain:team"
   ],
   "targets": {
     "build": {
@@ -24,12 +15,12 @@
         "{workspaceRoot}/dist/{projectRoot}"
       ],
       "options": {
-        "project": "libs/extensions/team/internal/ng-package.json",
-        "tsConfig": "libs/extensions/team/internal/tsconfig.lib.json"
+        "project": "libs/extensions/team/runtime/ng-package.json",
+        "tsConfig": "libs/extensions/team/runtime/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
-          "tsConfig": "libs/extensions/team/internal/tsconfig.lib.prod.json"
+          "tsConfig": "libs/extensions/team/runtime/tsconfig.lib.prod.json"
         },
         "development": {}
       },
@@ -44,7 +35,7 @@
       "executor": "@nx/angular:unit-test",
       "options": {
         "watch": false,
-        "runnerConfig": "libs/extensions/team/internal/vitest.config.ts"
+        "runnerConfig": "libs/extensions/team/runtime/vitest.config.ts"
       }
     },
     "lint": {

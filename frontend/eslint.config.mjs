@@ -27,30 +27,26 @@ export default [
           ],
           depConstraints: [
             {
-              sourceTag: 'scope:team',
-              onlyDependOnLibsWithTags: ['scope:team'],
-            },
-            {
-              sourceTag: 'type:internal',
+              sourceTag: 'layer:runtime',
               onlyDependOnLibsWithTags: [
-                'type:internal',
+                'layer:contract',
+                'layer:ui',
+                'layer:runtime',
                 'scope:foundation',
-                'scope:team',
               ],
             },
             {
-              // The app is the composition root: it may consume every tier,
-              // including type:internal (to wire provider factories at bootstrap).
-              sourceTag: 'type:app',
-              onlyDependOnLibsWithTags: ['type:lib', 'type:internal'],
+              sourceTag: 'layer:app',
+              onlyDependOnLibsWithTags: [
+                'layer:contract',
+                'layer:ui',
+                'layer:runtime',
+                'scope:foundation',
+              ],
             },
             {
-              sourceTag: 'type:e2e',
-              onlyDependOnLibsWithTags: ['type:app', 'type:lib'],
-            },
-            {
-              sourceTag: 'type:lib',
-              onlyDependOnLibsWithTags: ['type:lib'],
+              sourceTag: 'layer:e2e',
+              onlyDependOnLibsWithTags: ['layer:app'],
             },
           ],
         },

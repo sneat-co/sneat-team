@@ -17,7 +17,7 @@ import {
   provideRolesByType,
 } from '@sneat/app';
 import { authRoutes } from '@sneat/auth-ui';
-import { provideTeamInternal } from '@sneat/extension-team-internal';
+import { provideTeam } from '@sneat/extension-team';
 import { App } from './app/app';
 import { appRoutes } from './app/app.routes';
 import { teamAppEnvironmentConfig } from './environments/environment';
@@ -27,8 +27,8 @@ bootstrapApplication(App, {
   providers: [
     ...getStandardSneatProviders(teamAppEnvironmentConfig),
     // Bind the team contract token (TEAM_SERVICE) to its concrete
-    // implementation. The app is the composition root and wires -internal.
-    ...provideTeamInternal(),
+    // implementation. The app is the composition root and wires the runtime.
+    ...provideTeam(),
     // appId 'team' + requiredSpaceType 'team': Sneat.team defaults new spaces to
     // the work-team type, which is also what unlocks the retrospectus routes.
     provideAppInfo({

@@ -27,9 +27,8 @@ live) was the pragmatic path to ship a real, deployed app. **Follow-up:** once
 published, this repo's `frontend/` scaffold becomes the in-repo composition
 root and the app moves out of `sneat-apps`.
 
-The `frontend/` tree here is still the `sneat-ext-template` scaffold (the
-`contract` / `internal` / `shared` triad on the standard Sneat app shell) and is
-retained as the destination for that move.
+The `frontend/` tree here is the destination workspace for that move. It
+consumes the public team contract and keeps its extension runtime private.
 
 ## Deployment (root-mount on sneat.team)
 

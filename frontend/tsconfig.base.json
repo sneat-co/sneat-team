@@ -15,8 +15,8 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@sneat/extension-team-internal": [
-        "./libs/extensions/team/internal/src/index.ts"
+      "@sneat/extension-team": [
+        "./libs/extensions/team/runtime/src/index.ts"
       ]
     }
   },

@@ -5,8 +5,8 @@
   "prefix": "team",
   "sourceRoot": "apps/team-app/src",
   "tags": [
-    "type:app",
-    "scope:team"
+    "layer:app",
+    "domain:team"
   ],
   "targets": {
     "build": {
