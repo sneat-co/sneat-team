@@ -118,7 +118,7 @@
     "supertest": "^7.1.4",
     "ts-node": "10.9.2",
     "tslib": "^2.3.0",
-    "typescript": "~5.9.2",
+    "typescript": "~7.0.0",
     "typescript-eslint": "^8.40.0",
     "verdaccio": "^6.3.2",
     "vite": "^7.3.2",
