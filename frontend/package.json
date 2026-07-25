@@ -111,7 +111,7 @@
     "jiti": "2.7.0",
     "jsdom": "~22.1.0",
     "jsonc-eslint-parser": "^3.0.0",
-    "ng-packagr": "~21.2.0",
+    "ng-packagr": "~22.0.0",
     "nx": "22.7.7",
     "postcss": "^8.4.5",
     "prettier": "^3.8.1",
