@@ -64,5 +64,3 @@ onlyBuiltDependencies:
   - nx
   - protobufjs
   - unrs-resolver
-patchedDependencies:
-  '@sneat/ext-scrumspace-retrospectives@0.2.0': patches/@sneat__ext-scrumspace-retrospectives@0.2.0.patch
