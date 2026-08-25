@@ -1,0 +1,128 @@
+diff --git a/esm2022/lib/components/my-retro-items/my-retro-items.component.js b/esm2022/lib/components/my-retro-items/my-retro-items.component.js
+index e77338b94d72ac965678b295b7cfbaaccb228054..7ea41c9a7103d9e3f63d4c665b7ceee31cb8be52 100644
+--- a/esm2022/lib/components/my-retro-items/my-retro-items.component.js
++++ b/esm2022/lib/components/my-retro-items/my-retro-items.component.js
+@@ -1,6 +1,6 @@
+ import { ChangeDetectionStrategy, Component, effect, input, signal, viewChild, inject, } from '@angular/core';
+ import { FormControl, FormGroup, ReactiveFormsModule, Validators, } from '@angular/forms';
+-import { IonBadge, IonButton, IonButtons, IonCard, IonIcon, IonInput, IonItem, IonItemDivider, IonLabel, IonList, IonSegment, IonSegmentButton, IonSpinner, } from '@ionic/angular/standalone';
++import { IonBadge, IonButton, IonButtons, IonCard, IonIcon, IonInput, IonItem, IonItemDivider, IonLabel, IonList, IonSegment, IonSegmentButton, IonSpinner, } from '@ionic/angular';
+ import { RetrospectiveService, } from '../../retrospective.service';
+ import { ErrorLogger } from '@sneat/core';
+ import { SneatUserService } from '@sneat/auth-core';
+diff --git a/esm2022/lib/components/retro-my-items/retro-my-items.component.js b/esm2022/lib/components/retro-my-items/retro-my-items.component.js
+index 14aab5c7636b66c203418670b01a381932768767..936946e903d29eeb27b763fb175248d2dda1b09b 100644
+--- a/esm2022/lib/components/retro-my-items/retro-my-items.component.js
++++ b/esm2022/lib/components/retro-my-items/retro-my-items.component.js
+@@ -1,6 +1,6 @@
+ import { ChangeDetectionStrategy, Component, input, signal, viewChild, inject, } from '@angular/core';
+ import { FormControl, ReactiveFormsModule, UntypedFormGroup, Validators, } from '@angular/forms';
+-import { IonButton, IonButtons, IonIcon, IonInput, IonItem, IonLabel, IonList, IonSpinner, } from '@ionic/angular/standalone';
++import { IonButton, IonButtons, IonIcon, IonInput, IonItem, IonLabel, IonList, IonSpinner, } from '@ionic/angular';
+ import { ErrorLogger } from '@sneat/core';
+ import { RetrospectiveService, } from '../../retrospective.service';
+ import * as i0 from "@angular/core";
+diff --git a/esm2022/lib/components/retro-timer/retro-timer.component.js b/esm2022/lib/components/retro-timer/retro-timer.component.js
+index 5aaf41192d2c1ed36b4e4430f9da845cf20c0636..f3b6e7e655958a4bda076182996c2614475b0883 100644
+--- a/esm2022/lib/components/retro-timer/retro-timer.component.js
++++ b/esm2022/lib/components/retro-timer/retro-timer.component.js
+@@ -1,5 +1,5 @@
+ import { ChangeDetectionStrategy, Component, Input, signal, inject, } from '@angular/core';
+-import { IonButton, IonButtons, IonCol, IonIcon, IonItem, IonLabel, IonList, IonRow, IonSelect, IonSelectOption, } from '@ionic/angular/standalone';
++import { IonButton, IonButtons, IonCol, IonIcon, IonItem, IonLabel, IonList, IonRow, IonSelect, IonSelectOption, } from '@ionic/angular';
+ import { TimerFactory } from '@sneat/ext-meeting';
+ import { RetrospectiveStage, } from '@sneat/ext-scrumspace-scrummodels';
+ import { ErrorLogger } from '@sneat/core';
+diff --git a/esm2022/lib/pages/retrospective/retro-members/retro-members.component.js b/esm2022/lib/pages/retrospective/retro-members/retro-members.component.js
+index 6f368c539a323c0922ced0737068110b2f7391d3..0ed897bbfe83fc5a794ed0ddb3194a893df00ab3 100644
+--- a/esm2022/lib/pages/retrospective/retro-members/retro-members.component.js
++++ b/esm2022/lib/pages/retrospective/retro-members/retro-members.component.js
+@@ -1,6 +1,6 @@
+ import { ChangeDetectionStrategy, Component, effect, input, signal, inject, } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
+-import { IonBadge, IonButton, IonCard, IonCardContent, IonIcon, IonItem, IonLabel, IonList, IonSegment, IonSegmentButton, IonText, } from '@ionic/angular/standalone';
++import { IonBadge, IonButton, IonCard, IonCardContent, IonIcon, IonItem, IonLabel, IonList, IonSegment, IonSegmentButton, IonText, } from '@ionic/angular';
+ import { MemberRoleContributor, MemberRoleSpectator, } from '@sneat/extension-contactus-contract';
+ import { meetingMembers } from '@sneat/ext-meeting';
+ import { ErrorLogger } from '@sneat/core';
+diff --git a/esm2022/lib/pages/retrospective/retrospective-page.component.js b/esm2022/lib/pages/retrospective/retrospective-page.component.js
+index db03c9d5a87e1daa7d05aebaaba1b62a156a6463..6e5687c622ac56ef26dd88f8259d12a1e386ba2c 100644
+--- a/esm2022/lib/pages/retrospective/retrospective-page.component.js
++++ b/esm2022/lib/pages/retrospective/retrospective-page.component.js
+@@ -1,5 +1,5 @@
+ import { Component, inject } from '@angular/core';
+-import { IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, } from '@ionic/angular/standalone';
++import { IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, } from '@ionic/angular';
+ import { filter, first, mergeMap, takeUntil } from 'rxjs/operators';
+ import { RetrospectiveService } from '../../retrospective.service';
+ import { SpaceBaseComponent } from '@sneat/space-components';
+diff --git a/esm2022/lib/pages/retrospective/stages/retro-feedback-stage/retro-feedback-stage.component.js b/esm2022/lib/pages/retrospective/stages/retro-feedback-stage/retro-feedback-stage.component.js
+index 581ba9676de25755f9cd35dfeeaaf8bf346a1a9c..e24fb241cfb7306083af9cf545f5b091641a06dc 100644
+--- a/esm2022/lib/pages/retrospective/stages/retro-feedback-stage/retro-feedback-stage.component.js
++++ b/esm2022/lib/pages/retrospective/stages/retro-feedback-stage/retro-feedback-stage.component.js
+@@ -1,6 +1,6 @@
+ import { ChangeDetectionStrategy, Component, input, signal, } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
+-import { IonCheckbox, IonItem, IonLabel } from '@ionic/angular/standalone';
++import { IonCheckbox, IonItem, IonLabel } from '@ionic/angular';
+ import { MyRetroItemsComponent } from '../../../../components/my-retro-items/my-retro-items.component';
+ import { RetroMembersComponent } from '../../retro-members/retro-members.component';
+ import * as i0 from "@angular/core";
+diff --git a/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-board.component.js b/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-board.component.js
+index ad6559392784df4e4855ee3ef25d1d1b1849b438..efc4bde252f1ed23fb4432443a9f81a314e485cd 100644
+--- a/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-board.component.js
++++ b/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-board.component.js
+@@ -1,6 +1,6 @@
+ import { CdkDrag, CdkDropList, CdkDropListGroup, } from '@angular/cdk/drag-drop';
+ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, } from '@angular/core';
+-import { IonBadge, IonLabel, IonText } from '@ionic/angular/standalone';
++import { IonBadge, IonLabel, IonText } from '@ionic/angular';
+ import { SneatUserService } from '@sneat/auth-core';
+ import { ErrorLogger } from '@sneat/core';
+ import { RetrospectiveService, } from '../../../../retrospective.service';
+diff --git a/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-card.component.js b/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-card.component.js
+index a0e1ffeb96a07bf87667417665f61b240b198d79..2ab8a5db5119fa29e7fd5779ce4846ed9c303115 100644
+--- a/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-card.component.js
++++ b/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-card.component.js
+@@ -1,5 +1,5 @@
+ import { ChangeDetectionStrategy, Component, computed, input, output, signal, } from '@angular/core';
+-import { IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonPopover, } from '@ionic/angular/standalone';
++import { IonBadge, IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonIcon, IonItem, IonLabel, IonList, IonNote, IonPopover, } from '@ionic/angular';
+ import { canVote, isOwnItem, remainingBudget, totalVotes, userVotes, } from './retro-board';
+ import * as i0 from "@angular/core";
+ export class RetroReviewCardComponent {
+diff --git a/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-stage.component.js b/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-stage.component.js
+index 8a127a05d9e182a9a7f0684cb7a00f9a0026ece9..b972fca696718f2f8846a0f7fddc1d531ffef9f4 100644
+--- a/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-stage.component.js
++++ b/esm2022/lib/pages/retrospective/stages/retro-review-stage/retro-review-stage.component.js
+@@ -1,6 +1,6 @@
+ import { ChangeDetectionStrategy, Component, computed, inject, input, signal, } from '@angular/core';
+ import { FormsModule } from '@angular/forms';
+-import { IonBadge, IonItem, IonLabel, IonList, IonNote, IonSegment, IonSegmentButton, IonText, } from '@ionic/angular/standalone';
++import { IonBadge, IonItem, IonLabel, IonList, IonNote, IonSegment, IonSegmentButton, IonText, } from '@ionic/angular';
+ import { SneatUserService } from '@sneat/auth-core';
+ import { discussOrder, MAX_VOTES_PER_USER, remainingBudget, totalVotes, } from './retro-board';
+ import { RetroReviewBoardComponent } from './retro-review-board.component';
+diff --git a/lib/components/my-retro-items/my-retro-items.component.d.ts b/lib/components/my-retro-items/my-retro-items.component.d.ts
+index 19dcf371d18c90d858a9f676de099df22c948eae..5c44abe25cf1b7bcb5a9957d74d562bdd366e519 100644
+--- a/lib/components/my-retro-items/my-retro-items.component.d.ts
++++ b/lib/components/my-retro-items/my-retro-items.component.d.ts
+@@ -1,6 +1,6 @@
+ import { OnDestroy, OnInit } from '@angular/core';
+ import { FormControl, FormGroup } from '@angular/forms';
+-import { IonInput } from '@ionic/angular/standalone';
++import { IonInput } from '@ionic/angular';
+ import { IRetroItem, IRetroList, IRetroListItem, RetroItemType } from '@sneat/ext-scrumspace-scrummodels';
+ import * as i0 from "@angular/core";
+ export declare class MyRetroItemsComponent implements OnInit, OnDestroy {
+diff --git a/lib/components/retro-my-items/retro-my-items.component.d.ts b/lib/components/retro-my-items/retro-my-items.component.d.ts
+index b760f22f358c1c660a140339b56f6dfe559f4fcb..7a831ede7298c4d9233a32a9581d86d5b1db9ae7 100644
+--- a/lib/components/retro-my-items/retro-my-items.component.d.ts
++++ b/lib/components/retro-my-items/retro-my-items.component.d.ts
+@@ -1,5 +1,5 @@
+ import { FormControl, UntypedFormGroup } from '@angular/forms';
+-import { IonInput } from '@ionic/angular/standalone';
++import { IonInput } from '@ionic/angular';
+ import { IRetroItem } from '@sneat/ext-scrumspace-scrummodels';
+ import * as i0 from "@angular/core";
+ export declare class RetroMyItemsComponent {
