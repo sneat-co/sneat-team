@@ -81,7 +81,7 @@
       "executor": "@nx/web:file-server",
       "options": {
         "buildTarget": "team-app:build",
-        "port": 4200,
+        "port": 4772,
         "staticFilePath": "dist/apps/team-app/browser",
         "spa": true
       }
