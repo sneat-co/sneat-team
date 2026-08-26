@@ -4,4 +4,4 @@ go 1.26.0
 
 toolchain go1.27.0
 
-require github.com/sneat-co/ext-sneat-team/backend v0.0.2
+require github.com/sneat-co/sneat-ext-contracts/sneat-team v0.1.2

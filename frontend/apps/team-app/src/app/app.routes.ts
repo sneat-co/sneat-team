@@ -1,6 +1,5 @@
 import { Route } from '@angular/router';
-import { AuthGuard } from '@angular/fire/auth-guard';
-import { redirectToLoginIfNotSignedIn } from '@sneat/auth-core';
+import { sneatAuthGuard } from '@sneat/auth-core';
 import { spaceHomeRedirectGuard } from '@sneat/space-services';
 
 export const appRoutes: Route[] = [
@@ -14,8 +13,7 @@ export const appRoutes: Route[] = [
       import('./home/team-home-page.component').then(
         (m) => m.TeamHomePageComponent,
       ),
-    canActivate: [AuthGuard],
-    data: { authGuardPipe: () => redirectToLoginIfNotSignedIn },
+    canActivate: [sneatAuthGuard],
   },
   {
     // Space-scoped routes host the team pages (Sprints & Retros), mirroring
@@ -36,8 +34,7 @@ export const appRoutes: Route[] = [
     // Personal area, guarded. The side menu's sneat-auth-menu-item "signed in as"
     // row links to /my.
     path: 'my',
-    canActivate: [AuthGuard],
-    data: { authGuardPipe: () => redirectToLoginIfNotSignedIn },
+    canActivate: [sneatAuthGuard],
     children: [
       { path: '', pathMatch: 'full', redirectTo: 'profile' },
       {
