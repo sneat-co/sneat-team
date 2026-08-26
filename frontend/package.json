@@ -37,7 +37,7 @@
     "@sneat/ext-assetus-components": "0.11.0",
     "@sneat/ext-meeting": "0.1.1",
     "@sneat/ext-scrumspace-scrummodels": "0.2.1",
-    "@sneat/ext-scrumspace-retrospectives": "0.2.1",
+    "@sneat/ext-scrumspace-retrospectives": "0.2.2",
     "@sneat/ext-scrumspace-dailyscrum": "0.2.1",
     "@sneat/timer": "0.1.2",
     "@sneat/extension-calendarius-contract": "0.27.2",
