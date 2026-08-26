@@ -2,7 +2,7 @@
 //
 // It is intentionally a skeleton: the only route is a `follow` stub. The
 // public wire contract (DTOs) lives in the sibling contract repo
-// github.com/sneat-co/ext-sneat-team/backend/team and is consumed here, mirroring
+// github.com/sneat-co/sneat-ext-contracts/sneat-team/team and is consumed here, mirroring
 // how the gameboard backend consumes gameboard-ext. This module imports only the
 // contract + foundational packages — never sneat-go.
 package team
@@ -11,7 +11,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	contract "github.com/sneat-co/ext-sneat-team/backend/team"
+	contract "github.com/sneat-co/sneat-ext-contracts/sneat-team/team"
 )
 
 // Store is the persistence dependency. It is a placeholder until the team
