@@ -19,8 +19,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  coverage:
+    name: 100% Statement Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: backend/go.mod
+      - name: Verify 100% Statement Coverage
+        working-directory: backend
+        run: |
+          go test -count=1 -coverprofile=cover.out ./...
+          awk 'NR>1 && $NF==0 {print; bad=1} END{exit bad}' cover.out
+
   backend:
-    uses: strongo/cicd/.github/workflows/workflow.yml@v1.14.17
+    uses: strongo/cicd/.github/workflows/workflow.yml@main
     permissions:
       # The shared build-and-test job declares this permission for its cache
       # and release machinery; release bumping remains disabled below.
@@ -32,3 +46,5 @@ jobs:
       GOPRIVATE: github.com/sneat-co
       goprivate_git_host: github.com/sneat-co
       disable-version-bumping: true
+      code_coverage: true
+      min_test_coverage_percent: 100
