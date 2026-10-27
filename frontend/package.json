@@ -42,6 +42,7 @@
     "@sneat/timer": "0.1.2",
     "@sneat/extension-calendarius-contract": "0.27.8",
     "@sneat/extension-contactus-contract": "0.12.11",
+    "@sneat/extension-media-contract": "0.1.1",
     "@sneat/extension-team-contract": "0.1.2",
     "@sneat/grid": "0.27.45",
     "@sneat/logging": "0.27.45",
