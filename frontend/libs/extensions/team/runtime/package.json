@@ -6,7 +6,7 @@
     "@angular/core": ">=22.0.0 <23.0.0",
     "rxjs": "^7.0.0",
     "@sneat/extension-team-contract": "^0.1.0",
-    "vitest": "^4.0.9"
+    "vitest": "^4.0.9 || ^5.0.0"
   },
   "sideEffects": false
 }
