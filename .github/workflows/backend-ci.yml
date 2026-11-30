@@ -21,7 +21,7 @@ concurrency:
 jobs:
   coverage:
     name: 100% Statement Coverage
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((github.event.repository.private && vars.CI_RUNS_ON) || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
